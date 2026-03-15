@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>utopia — johor bahru. april 2026.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f4ef;
+      --fg: #111110;
+      --muted: rgba(17,17,16,0.4);
+      --border: rgba(17,17,16,0.1);
+      --font: 'Manrope', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--font); overflow-x: hidden; text-transform: lowercase; }
+
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 80px 48px; border-bottom: 1px solid var(--border); position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      color: var(--muted); border: 1px dashed var(--border);
+      padding: 7px 16px; margin-bottom: 40px;
+    }
+    .hero-title {
+      font-size: clamp(52px, 10vw, 130px); font-weight: 800;
+      line-height: 0.92; letter-spacing: -0.03em; max-width: 900px;
+    }
+    .hero-title .dim { color: var(--muted); }
+    .hero-sub {
+      margin-top: 32px; font-size: 16px; font-weight: 400; line-height: 1.7;
+      color: var(--muted); max-width: 480px;
+    }
+    .hero-sub strong { color: var(--fg); font-weight: 600; }
+    .hero-ctas { margin-top: 44px; display: flex; gap: 12px; justify-content: center; }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 0.12em; color: rgba(17,17,16,0.2);
+    }
+
+    .btn {
+      font-family: var(--font); font-size: 13px; font-weight: 600;
+      padding: 14px 30px; text-decoration: none; display: inline-block;
+      cursor: pointer; border: none; transition: opacity 0.2s;
+    }
+    .btn-dark { background: var(--fg); color: var(--bg); }
+    .btn-dark:hover { opacity: 0.75; }
+    .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: rgba(17,17,16,0.3); }
+
+    .ticker { overflow: hidden; white-space: nowrap; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .ticker-track { display: inline-flex; animation: tick 22s linear infinite; }
+    .ticker-item { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding: 0 28px; }
+    .ticker-dot { color: rgba(17,17,16,0.15); }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
+    .section-inner { max-width: 860px; margin: 0 auto; }
+    .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 32px; }
+    .h2 { font-size: clamp(30px, 4vw, 54px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 20px; }
+    .body-text { font-size: 15px; line-height: 1.8; color: var(--muted); max-width: 600px; }
+    .body-text p { margin-bottom: 14px; }
+    .body-text strong { color: var(--fg); font-weight: 600; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); margin-top: 52px; }
+    .stat { background: var(--bg); padding: 36px 28px; }
+    .stat-n { font-size: 50px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .stat-l { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+
+    .who-list { list-style: none; margin-top: 36px; }
+    .who-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+      font-size: clamp(18px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.02em;
+      color: rgba(17,17,16,0.2); transition: color 0.25s; cursor: default;
+    }
+    .who-item:hover { color: var(--fg); }
+    .who-item:hover .chip { border-color: rgba(17,17,16,0.25); color: var(--muted); }
+    .chip {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+      border: 1px dashed rgba(17,17,16,0.1); padding: 5px 12px;
+      color: rgba(17,17,16,0.15); transition: all 0.25s; flex-shrink: 0;
+    }
+
+    .weeks { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); margin-top: 44px; }
+    .week { background: var(--bg); padding: 32px 24px; transition: background 0.2s; }
+    .week:hover { background: #eeede8; }
+    .week-n { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 12px; }
+    .week-t { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .week-d { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .facts { margin-top: 28px; }
+    .fact { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .fact span:first-child { color: var(--muted); }
+    .fact span:last-child { font-weight: 600; }
+    .map-box {
+      border: 1px solid var(--border); height: 300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      position: relative; overflow: hidden;
+    }
+    .map-box::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px);
+      opacity: 0.6;
+    }
+    .map-dot {
+      width: 10px; height: 10px; background: var(--fg); border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(17,17,16,0.25);
+      animation: pulse 2.2s infinite; position: relative; z-index: 2;
+    }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(17,17,16,0.25);} 70%{box-shadow:0 0 0 18px rgba(17,17,16,0);} 100%{box-shadow:0 0 0 0 rgba(17,17,16,0);} }
+    .map-city { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; position: relative; z-index: 2; }
+    .map-coord { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; position: relative; z-index: 2; }
+
+    .apply-h { font-size: clamp(48px, 7vw, 96px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; margin-bottom: 12px; }
+    .apply-sub { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 48px; max-width: 440px; }
+    .form { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .frow.s1 { grid-template-columns: 1fr; }
+    .fld { background: var(--bg); padding: 22px 26px; display: flex; flex-direction: column; gap: 7px; transition: background 0.15s; }
+    .fld:focus-within { background: #eceae4; outline: 1px solid rgba(17,17,16,0.18); outline-offset: -1px; }
+    .fld label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+    .fld input, .fld textarea, .fld select {
+      background: transparent; border: none; outline: none;
+      font-family: var(--font); font-size: 14px; font-weight: 500;
+      color: var(--fg); width: 100%; resize: none;
+    }
+    .fld input::placeholder, .fld textarea::placeholder { color: rgba(17,17,16,0.2); }
+    .fld textarea { min-height: 88px; }
+    .fld select option { background: var(--bg); color: var(--fg); }
+    .fsub button {
+      width: 100%; background: var(--fg); color: var(--bg); border: none;
+      font-family: var(--font); font-size: 14px; font-weight: 700; padding: 22px;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .fsub button:hover { opacity: 0.75; }
+    .fsub button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fmsg { margin-top: 16px; font-size: 13px; font-weight: 500; text-align: center; min-height: 18px; }
+    .fmsg.ok { color: #2a7a35; }
+    .fmsg.err { color: #c0392b; }
+
+    footer { padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; }
+    .f-logo { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .f-links { display: flex; gap: 24px; }
+    .f-links a { font-size: 12px; font-weight: 500; color: rgba(17,17,16,0.25); text-decoration: none; transition: color 0.2s; }
+    .f-links a:hover { color: var(--fg); }
+    .f-copy { font-size: 12px; color: rgba(17,17,16,0.2); }
+
+    @media (max-width: 768px) {
+      .hero { padding: 80px 24px 60px; }
+      .section { padding: 64px 24px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .weeks { grid-template-columns: 1fr 1fr; }
+      .loc-grid { grid-template-columns: 1fr; gap: 40px; }
+      .frow { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="hero-eyebrow">johor bahru · april 1, 2026 · 30 days</span>
+    <h1 class="hero-title">
+      come build<br>
+      <span class="dim">something real.</span>
+    </h1>
+    <p class="hero-sub">
+      a 30-day hacker house 30 mins from singapore.<br>
+      <strong>13 builders. 1 demo day.</strong> no bs, no bootcamp energy.<br>
+      just people obsessed with making things.
+    </p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn btn-dark">apply now →</a>
+      <a href="#what" class="btn btn-ghost">learn more</a>
+    </div>
+    <span class="scroll-hint">scroll ↓</span>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">utopia</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">johor bahru, malaysia</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">april 2026</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">build. ship. demo.</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">30 days</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">13 builders</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">sponsored</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">0% equity</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">utopia</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">johor bahru, malaysia</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">april 2026</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">build. ship. demo.</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">30 days</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">13 builders</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">sponsored</span><span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">0% equity</span><span class="ticker-item ticker-dot">·</span>
+    </div>
+  </div>
+
+  <section class="section" id="what">
+    <div class="section-inner">
+      <p class="tag">what is this</p>
+      <h2 class="h2">not a course.<br>not a conference.</h2>
+      <div class="body-text">
+        <p>utopia is a <strong>30-day hacker house</strong> in johor bahru. you come with an idea. you leave having shipped it.</p>
+        <p>structured sprints, weekly internal demos, people worth learning from. the real thing is just: <strong>smart people in the same room, actually building.</strong></p>
+        <p>that energy compounds. you'll do more in 30 days here than in 6 months anywhere else.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n">30</div><div class="stat-l">days long</div></div>
+        <div class="stat"><div class="stat-n">13</div><div class="stat-l">builders in the house</div></div>
+        <div class="stat"><div class="stat-n">free</div><div class="stat-l">sponsored. 0% equity.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <div class="section-inner">
+      <p class="tag">who's this for</p>
+      <ul class="who-list">
+        <li class="who-item">founders sitting on an idea<span class="chip">risk-takers</span></li>
+        <li class="who-item">engineers done building for someone else<span class="chip">builders</span></li>
+        <li class="who-item">ai people with an unscratchable itch<span class="chip">researchers</span></li>
+        <li class="who-item">designers who want to own what they make<span class="chip">makers</span></li>
+        <li class="who-item">anyone who'd rather ship small than talk big<span class="chip">shippers</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="structure">
+    <div class="section-inner">
+      <p class="tag">the structure</p>
+      <h2 class="h2">every week,<br>one goal.</h2>
+      <div class="body-text"><p>pick your idea on day 1 and don't change it. each week has a single focus. you iterate, get roasted, and ship.</p></div>
+      <div class="weeks">
+        <div class="week"><div class="week-n">week 01</div><div class="week-t">define.</div><div class="week-d">scope it down. prototype skeleton. commit publicly. no backsies.</div></div>
+        <div class="week"><div class="week-n">week 02</div><div class="week-t">build.</div><div class="week-d">heads down. internal demo friday. everything gets roasted. that's the point.</div></div>
+        <div class="week"><div class="week-n">week 03</div><div class="week-t">users.</div><div class="week-d">get it in front of real people. it'll hurt. good. that's what week 3 is for.</div></div>
+        <div class="week"><div class="week-n">week 04</div><div class="week-t">ship.</div><div class="week-d">final polish. demo day. you present to the group and guests. you leave having shipped.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="location">
+    <div class="section-inner">
+      <p class="tag">the location</p>
+      <div class="loc-grid">
+        <div>
+          <h2 class="h2">johor bahru.<br>right next to<br>singapore.</h2>
+          <div class="body-text">
+            <p>30 mins from singapore by train. you get the energy of se asia's best tech city without the $4k/month rent.</p>
+            <p><strong>cost of living is absurdly cheap.</strong> great food. fast wifi. nobody's done a proper hackerhouse here yet. that's exactly the point.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><span>singapore cbd</span><span>35 min</span></div>
+            <div class="fact"><span>changi airport</span><span>45 min</span></div>
+            <div class="fact"><span>cost vs sf</span><span>~10x cheaper</span></div>
+            <div class="fact"><span>visa (most passports)</span><span>60 days free</span></div>
+            <div class="fact"><span>a meal here</span><span>$2–4</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="map-box">
+            <div class="map-dot"></div>
+            <div class="map-city">johor bahru, my</div>
+            <div class="map-coord">1.4655° n · 103.7578° e</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="section-inner">
+      <p class="tag">get in</p>
+      <h2 class="apply-h">apply<br>now.</h2>
+      <p class="apply-sub">13 spots. first come, curated. we read every application. not looking for perfect — looking for obsessed.</p>
+      <form class="form" id="applyForm">
+        <div class="frow">
+          <div class="fld"><label>full name *</label><input type="text" name="name" placeholder="your name" required /></div>
+          <div class="fld"><label>email *</label><input type="email" name="email" placeholder="you@domain.com" required /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label>twitter / x</label><input type="text" name="twitter" placeholder="@handle" /></div>
+          <div class="fld"><label>you're primarily a...</label>
+            <select name="role">
+              <option value="" disabled selected>pick one</option>
+              <option value="founder">founder</option>
+              <option value="engineer">engineer</option>
+              <option value="designer">designer</option>
+              <option value="researcher">researcher / ml</option>
+              <option value="other">other builder</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow s1">
+          <div class="fld"><label>what are you building? *</label><textarea name="building" placeholder="be specific. 'an ai app' doesn't cut it." required></textarea></div>
+        </div>
+        <div class="frow s1">
+          <div class="fld"><label>why do you need this?</label><textarea name="why" placeholder="what's stuck. what you need. why 30 days in a room of builders changes things for you right now."></textarea></div>
+        </div>
+        <div class="frow s1">
+          <div class="fld"><label>one time you hacked something together</label><textarea name="hack" placeholder="duct tape, bad code, 3am energy — doesn't have to be technical."></textarea></div>
+        </div>
+        <div class="fsub"><button type="submit" id="submitBtn">submit application →</button></div>
+      </form>
+      <div class="fmsg" id="fmsg"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-logo">utopia</div>
+    <div class="f-links">
+      <a href="#what">what</a>
+      <a href="#structure">structure</a>
+      <a href="#location">location</a>
+      <a href="#apply">apply</a>
+      <a href="mailto:hello@utopia.house">contact</a>
+    </div>
+    <div class="f-copy">johor bahru · april 2026</div>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  // only run gsap if it loaded — page is fully visible either way
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero stagger
+    gsap.from('.hero-eyebrow', { opacity: 0, y: 20, duration: 0.7, ease: 'power3.out', delay: 0.15 });
+    gsap.from('.hero-title',   { opacity: 0, y: 32, duration: 0.8, ease: 'power3.out', delay: 0.3  });
+    gsap.from('.hero-sub',     { opacity: 0, y: 20, duration: 0.7, ease: 'power3.out', delay: 0.5  });
+    gsap.from('.hero-ctas',    { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out', delay: 0.65 });
+    gsap.from('.scroll-hint',  { opacity: 0,        duration: 0.6, ease: 'power2.out', delay: 0.9  });
+
+    // scroll reveal every section heading + body
+    const revealEls = [
+      '.tag', '.h2', '.apply-h', '.apply-sub',
+      '.body-text', '.stats-row', '.weeks',
+      '.facts', '.map-box', '.who-item',
+    ];
+
+    revealEls.forEach(sel => {
+      gsap.utils.toArray(sel).forEach((el, i) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 28,
+          duration: 0.75,
+          ease: 'power3.out',
+          delay: sel === '.who-item' ? i * 0.06 : 0,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+        });
+      });
+    });
+
+    gsap.from('.form', {
+      opacity: 0, y: 24, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: '.form', start: 'top 88%', toggleActions: 'play none none none' },
+    });
+  }
+
+  // anchor smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // form
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+  const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+  const form = document.getElementById('applyForm');
+  const btn  = document.getElementById('submitBtn');
+  const msg  = document.getElementById('fmsg');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'submitting...';
+    msg.textContent = '';
+    msg.className = 'fmsg';
+
+    const p = {
+      name: form.name.value.trim(), email: form.email.value.trim(),
+      twitter: form.twitter.value.trim(), role: form.role.value,
+      building: form.building.value.trim(), why: form.why.value.trim(),
+      hack: form.hack.value.trim(),
+    };
+
+    if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+      await new Promise(r => setTimeout(r, 900));
+      msg.textContent = "✓ got it. we'll reach out within 48 hours.";
+      msg.className = 'fmsg ok';
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = 'submit application →';
+      return;
+    }
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/applicants`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Prefer': 'return=minimal',
+        },
+        body: JSON.stringify(p),
+      });
+      if (res.ok || res.status === 201) {
+        msg.textContent = "✓ got it. we'll reach out within 48 hours.";
+        msg.className = 'fmsg ok';
+        form.reset();
+      } else throw new Error(await res.text());
+    } catch (err) {
+      msg.textContent = '✗ something broke. email us at hello@utopia.house';
+      msg.className = 'fmsg err';
+    }
+    btn.disabled = false;
+    btn.textContent = 'submit application →';
+  });
+</script>
+</body>
+</html>
